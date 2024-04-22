@@ -32,15 +32,13 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 */
 
-OUTPUT_FORMAT ("elf32-littlehexagon",
-               "elf32-bighexagon",
-	       "elf32-littlehexagon")
+#OUTPUT_FORMAT ("elf-hexagon")
 OUTPUT_ARCH (hexagon)
 ENTRY (start)
 PA_START = 0x00000000;
 SECTIONS
 {
-  . = 0xffff0000;
+  . = 0xfffe0000;
   vm_bootup = 0xc0000000;
   .vm_data : AT (vm_bootup + PA_START)
   {
